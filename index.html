@@ -1,1 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greener Family</title>
+  <meta
+    name="description"
+    content="Greener Family provides eco-friendly cleaning products and aged care support services across South Australia."
+  />
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --bg-soft: #fcfaf6;
+      --card: #fffdf8;
+      --text: #1d2c25;
+      --muted: #66756d;
+      --line: #e6ddd0;
+      --green: #486b4a;
+      --green-dark: #2f4d35;
+      --sage: #bcc9b1;
+      --sand: #d8c3a5;
+      --gold: #b78b52;
+      --shadow: 0 24px 60px rgba(36, 45, 39, 0.10);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max-width: 1220px;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(183, 139, 82, 0.08), transparent 24%),
+        radial-gradient(circle at left center, rgba(72, 107, 74, 0.08), transparent 22%),
+        linear-gradient(180deg, #fbf8f1 0%, #f2ede2 100%);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      padding: 20px 0 14px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: rgba(255, 253, 248, 0.76);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(40, 52, 42, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, #577d57 0%, #35563b 100%);
+      position: relative;
+      box-shadow: 0 12px 26px rgba(53, 86, 59, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 999px 999px 999px 0;
+      transform: rotate(-35deg);
+    }
+
+    .brand-mark::before {
+      width: 18px;
+      height: 28px;
+      left: 16px;
+      top: 14px;
+    }
+
+    .brand-mark::after {
+      width: 12px;
+      height: 20px;
+      left: 28px;
+      top: 20px;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
+      font-weight: 700;
+    }
+
+    .brand-copy span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .topbar-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: right;
+    }
+
+    .hero {
+      padding: 18px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(255, 250, 242, 0.88) 100%);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-copy {
+      padding: 54px 52px 46px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -80px;
+      top: -70px;
+      background: radial-gradient(circle, rgba(183, 139, 82, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eef3ea;
+      color: var(--green-dark);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 5vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      max-width: 62ch;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      padding: 18px 18px 16px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(73, 107, 74, 0.08);
+      border-radius: var(--radius-md);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--green-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .hero-side {
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 24px;
+    }
+
+    .image-card {
+      min-height: 320px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(rgba(28, 45, 35, 0.18), rgba(28, 45, 35, 0.18)),
+        url("https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=1200&q=80")
+        center/cover no-repeat;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+    }
+
+    .image-badge {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .image-badge strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .image-badge span {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.93rem;
+    }
+
+    .promise-card {
+      background: #314d37;
+      color: #f7f3ea;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promise-card::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      right: -50px;
+      top: -50px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .promise-card h2 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      line-height: 1.05;
+    }
+
+    .promise-card p {
+      margin: 0;
+      color: rgba(247, 243, 234, 0.82);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .section {
+      padding: 14px 0 28px;
+    }
+
+    .section-card {
+      background: rgba(255, 253, 248, 0.86);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 18px 42px rgba(40, 52, 42, 0.07);
+      padding: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .section-header p {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .services-intro {
+      padding: 26px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f0f5ed 0%, #e5eee1 100%);
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      height: 100%;
+    }
+
+    .services-intro h3 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .services-intro p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service {
+      padding: 22px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      min-height: 100%;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: #eef3ea;
+      color: var(--green-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .service h3 {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.35;
+    }
+
+    .service p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .value-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(73, 107, 74, 0.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::before {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 3px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--gold) 100%);
+    }
+
+    .value-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .value-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.95rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      padding: 10px 0 34px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .services-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar-inner,
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-copy,
+      .section-card {
+        padding: 24px;
+      }
+
+      .hero-stats,
+      .values-grid,
+      .services-list {
+        grid-template-columns: 1fr;
+      }
+
+      .image-card {
+        min-height: 280px;
+      }
+
+      .topbar-note {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-copy">
+            <strong>Greener Family</strong>
+            <span>Eco-friendly aged care support across South Australia</span>
+          </div>
+        </div>
+        <div class="topbar-note">
+          Sustainable care presentation for a trusted and modern service brand.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <article class="hero-panel">
+            <div class="hero-copy">
+              <div class="kicker">South Australia • Eco-friendly care</div>
+              <h1>Gentle support. Cleaner living. Better care.</h1>
+              <p>
+                Greener Family provides eco-friendly cleaning products for aged care
+                environments and support services for older people across South Australia.
+                Our approach blends modern professionalism with warmth, responsibility,
+                and care that feels genuinely human.
+              </p>
+
+              <div class="hero-stats">
+                <div class="stat">
+                  <strong>Eco-conscious</strong>
+                  <span>Thoughtful product choices designed for cleaner and more mindful care settings.</span>
+                </div>
+                <div class="stat">
+                  <strong>Aged care focus</strong>
+                  <span>Services shaped around dignity, comfort, and support for older people.</span>
+                </div>
+                <div class="stat">
+                  <strong>South Australia</strong>
+                  <span>Local service presence with a calm, trusted, and professional brand feel.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hero-side">
+            <div class="image-card">
+              <div class="image-badge">
+                <strong>Clean, modern, and reassuring</strong>
+                <span>
+                  A visual identity built around sustainability, care, and a premium service impression.
+                </span>
+              </div>
+            </div>
+
+            <div class="promise-card">
+              <h2>A greener way to support everyday care.</h2>
+              <p>
+                From eco-friendly cleaning solutions to aged care support, Greener Family
+                is designed to feel calm, refined, and dependable from the very first visit.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2>What We Do</h2>
+              <p>
+                A premium service presentation for eco-conscious aged care support and
+                cleaning-related solutions across South Australia.
+              </p>
+            </div>
+          </div>
+
+          <div class="services-layout">
+            <div class="services-intro">
+              <h3>Designed for trust and clarity</h3>
+              <p>
+                This layout is intentionally clean, elegant, and easy to navigate. It gives
+                the brand a more established, premium, and modern feel while staying warm and approachable.
+              </p>
+            </div>
+
+            <div class="services-list">
+              <article class="service">
+                <div class="service-top">
+                  <div class="service-icon">01</div>
+                  <h3>Eco-Friendly Cleaning Products</h3>
+                </div>
+                <p>
+                  Product solutions aligned with a cleaner and more sustainable care environment.
+                </p>
+              </article>
+
+              <article class="service">
+                <div class="service-top">
+                  <div class="service-icon">02</div>
+                  <h3>Aged Care Support</h3>
+                </div>
+                <p>
+                  Support services for older people delivered with empathy, respect, and professionalism.
+                </p>
+              </article>
+
+              <article class="service">
+                <div class="service-top">
+                  <div class="service-icon">03</div>
+                  <h3>Family-Centred Approach</h3>
+                </div>
+                <p>
+                  A brand tone and service direction built around care, reassurance, and wellbeing.
+                </p>
+              </article>
+
+              <article class="service">
+                <div class="service-top">
+                  <div class="service-icon">04</div>
+                  <h3>South Australia Coverage</h3>
+                </div>
+                <p>
+                  A local service identity designed to feel grounded, reliable, and community-aware.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-card">
+          <div class="section-header">
+            <div>
+              <h2>Why Greener Family</h2>
+              <p>
+                A different visual direction from ABU Care Services, with a softer organic palette,
+                editorial typography, and a more premium lifestyle-style layout.
+              </p>
+            </div>
+          </div>
+
+          <div class="values-grid">
+            <article class="value-card">
+              <h3>Sustainable Impression</h3>
+              <p>
+                The design uses warm natural colours and refined spacing to create a more eco-conscious identity.
+              </p>
+            </article>
+
+            <article class="value-card">
+              <h3>Premium Feel</h3>
+              <p>
+                The layout feels more like a professional brand site than a basic landing page.
+              </p>
+            </article>
+
+            <article class="value-card">
+              <h3>Completely Different Structure</h3>
+              <p>
+                This design is intentionally different in typography, composition, colours, and section flow.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <p class="footer-note">
+        Greener Family provides eco-friendly cleaning products for aged care and support services for older people across South Australia.
+      </p>
+    </div>
+  </main>
+</body>
+</html>
